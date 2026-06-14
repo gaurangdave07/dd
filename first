@@ -1,0 +1,28 @@
+openssl genpkey -algorithm RSA -out root.key
+openssl req -new -key root.key -out root.csr
+openssl x509 -req -in root.csr -signkey root.key -out root.crt -days 3650
+openssl x509 -in root.crt -text -noout
+
+openssl genpkey -algorithm RSA -out sub.key
+openssl req -new -key sub.key -out sub.csr
+openssl x509 -req -in sub.csr -CA root.crt -CAkey root.key -CAcreateserial -out sub.crt -days 1825
+openssl x509 -in sub.crt -text -noout
+
+openssl genpkey -algorithm RSA -out server.key
+openssl req -new -key server.key -out server.csr
+openssl x509 -req -in server.csr -CA sub.crt -CAkey sub.key -CAcreateserial -out server.crt -days 365
+openssl x509 -in server.crt -text -noout
+
+sudo vim /etc/hosts
+cd /etc/apache2/sites-available/
+vim ghg_ssl.conf
+sudo vim ghg_ssl.conf
+sudo a2enmod ssl
+sudo a2ensite ghg_ssl.conf
+sudo systemctl reload apache2
+sudo systemctl restart apache2
+sudo systemctl reload apache2
+sudo systemctl restart apache2
+sudo systemctl reload apache2
+sudo systemctl restart apache2
+

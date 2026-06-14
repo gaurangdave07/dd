@@ -1,0 +1,12 @@
+nano file.txt
+openssl dgst -md5 file.txt
+openssl dgst -md5 file.txt > md5file.txt
+vim file.txt
+openssl dgst -md5 file.txt > md5after.txt
+diff md5file.txt md5after.txt
+
+openssl dgst -sha256 file.txt > sha256file.txt
+vim file.txt
+openssl dgst -sha256 file.txt > sha256after.txt
+diff sha256file.txt sha256after.txt
+

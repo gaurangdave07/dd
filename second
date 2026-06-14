@@ -1,0 +1,18 @@
+cd
+mkdir bank
+cd bank
+openssl genpkey -algorithm RSA -out bank_pri.pem
+openssl rsa -pubout -in bank_pri.pem -out bank_pub.pem
+mkdir client1
+cd client1/
+openssl genpkey -algorithm RSA -out client_pri.pem
+openssl rsa -pubout -in client_pri.pem -out client_pub.pem
+ls
+nano msg.txt
+openssl pkeyutl -encrypt -pubin -inkey ../bank_pub.pem -in msg.txt -out msg.enc
+mv msg.enc ../
+cd ..
+openssl pkeyutl -decrypt -inkey bank_pri.pem -in msg.enc -out msg.txt
+ls
+cat msg.enc
+cat msg.txt
